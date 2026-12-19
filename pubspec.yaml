@@ -1,0 +1,28 @@
+name: flutter_vin
+description: On-device VIN scanner and decoder for Flutter on iOS and Android. Reads printed VINs and VIN barcodes offline.
+version: 0.1.0
+homepage: https://vin.parkr.app
+repository: https://github.com/parkr-app/flutter_vin
+publish_to: none
+
+environment:
+  sdk: ^3.5.0
+  flutter: ">=3.27.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_lints: ^5.0.0
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  plugin:
+    platforms:
+      android:
+        package: app.parkr.vin.flutter
+        pluginClass: FlutterVinPlugin
+      ios:
+        pluginClass: FlutterVinPlugin
