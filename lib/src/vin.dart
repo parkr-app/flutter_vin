@@ -2,22 +2,40 @@ import 'package:flutter/services.dart';
 
 import 'types.dart';
 
-class Vin {
-  static const _channel = MethodChannel('app.parkr.vin');
+const _channel = MethodChannel('app.parkr.vin');
 
-  static Future<bool> isValid(String vin) async => await _channel.invokeMethod<bool>('isValid', vin) ?? false;
+Future<T?> _invoke<T>(String method, [Object? arguments]) async {
+  try {
+    return await _channel.invokeMethod<T>(method, arguments);
+  } on PlatformException catch (error) {
+    throw VinException(VinErrorCode.from(error.code), error.message ?? error.code);
+  }
+}
+
+abstract final class Vin {
+  static Future<bool> isValid(String vin) async => await _invoke<bool>('isValid', vin) ?? false;
 
   static Future<VinInfo?> decode(String vin) async {
-    final map = await _channel.invokeMethod<Map>('decode', vin);
+    final map = await _invoke<Map<Object?, Object?>>('decode', vin);
     return map == null ? null : VinInfo.fromMap(map);
   }
 
   static Future<List<String>> findInText(String text) async =>
-      (await _channel.invokeMethod<List>('findInText', text) ?? []).cast<String>();
+      (await _invoke<List<Object?>>('findInText', text) ?? const []).cast<String>();
 
-  static Future<List<VinResult>> scanImage(String path) async =>
-      (await _channel.invokeMethod<List>('scanImage', path) ?? []).map((e) => VinResult.fromMap(e as Map)).toList();
+  static Future<List<VinResult>> scanImage(String path) async => [
+        for (final result in await _invoke<List<Object?>>('scanImage', path) ?? const [])
+          VinResult.fromMap(result as Map<Object?, Object?>),
+      ];
 
-  static Future<bool> requestCameraPermission() async =>
-      await _channel.invokeMethod<bool>('requestCameraPermission') ?? false;
+  static Future<void> setTelemetryEnabled(bool enabled) => _invoke<void>('setTelemetryEnabled', enabled);
+
+  static Future<CameraPermission> getCameraPermission() async =>
+      _permission(await _invoke<String>('getCameraPermission'));
+
+  static Future<CameraPermission> requestCameraPermission() async =>
+      _permission(await _invoke<String>('requestCameraPermission'));
+
+  static CameraPermission _permission(String? value) =>
+      CameraPermission.values.firstWhere((p) => p.name == value, orElse: () => CameraPermission.undetermined);
 }

@@ -1,7 +1,5 @@
 name: Publish
 
-# pub.dev only accepts automated publishing from a tag push, so this runs on v* tags
-# (pub.dev → flutter_vin → Admin → Automated publishing: tag pattern v{{version}}).
 on:
   push:
     tags: ["v[0-9]+.[0-9]+.[0-9]+*"]
@@ -16,7 +14,6 @@ jobs:
       id-token: write # OIDC token for pub.dev
     steps:
       - uses: actions/checkout@v5
-      # Writes the pub.dev OIDC token into the pub credentials, which flutter pub also reads
       - uses: dart-lang/setup-dart@v1
       - uses: subosito/flutter-action@v2
         with:

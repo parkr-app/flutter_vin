@@ -6,7 +6,7 @@ Pod::Spec.new do |s|
   s.license          = { :type => "MIT", :file => "../LICENSE" }
   s.author           = { "Bileier AS" => "post@parkr.app" }
   s.source           = { :path => "." }
-  s.source_files     = "Classes/**/*.swift"
+  s.source_files     = "flutter_vin/Sources/flutter_vin/**/*.swift"
   s.frameworks       = "AVFoundation", "UIKit"
   s.dependency "Flutter"
   s.vendored_frameworks = "flutter_vin/Frameworks/VinKit.xcframework"
