@@ -5,3 +5,4 @@ pubspec.lock
 .DS_Store
 .flutter-plugins
 .flutter-plugins-dependencies
+ios/flutter_vin/Frameworks/

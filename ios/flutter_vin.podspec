@@ -9,7 +9,7 @@ Pod::Spec.new do |s|
   s.source_files     = "Classes/**/*.swift"
   s.frameworks       = "AVFoundation", "UIKit"
   s.dependency "Flutter"
-  s.dependency "VinKit"
+  s.vendored_frameworks = "flutter_vin/Frameworks/VinKit.xcframework"
   s.platform         = :ios, "15.1"
   s.swift_version    = "5.9"
   s.pod_target_xcconfig = { "DEFINES_MODULE" => "YES" }
