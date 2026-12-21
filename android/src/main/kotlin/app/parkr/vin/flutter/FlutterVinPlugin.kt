@@ -32,6 +32,7 @@ class FlutterVinPlugin : FlutterPlugin, MethodChannel.MethodCallHandler, Activit
     context = binding.applicationContext
     Vin.framework = "flutter"
     Vin.init(context)
+    Vin.useDatabaseAsset(binding.flutterAssets.getAssetFilePathByName("db/vin-db.bin", "flutter_vin"))
     channel = MethodChannel(binding.binaryMessenger, "app.parkr.vin")
     channel.setMethodCallHandler(this)
     binding.platformViewRegistry.registerViewFactory(VIEW_TYPE, VinCameraViewFactory(binding.binaryMessenger))

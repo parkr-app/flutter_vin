@@ -180,6 +180,9 @@ class _ResultCard extends StatelessWidget {
       ('Country', info.country),
       ('Region', info.region),
       ('Vehicle type', info.vehicleType),
+      ('Model', info.details?.model),
+      ('Trim', info.details?.trim),
+      ('Body', info.details?.bodyClass),
       ('Model year', info.modelYears.isEmpty ? null : info.modelYears.join(' or ')),
       ('Check digit', '${info.checkDigit} ${info.checksumValid ? 'valid' : 'not valid'}'),
     ];

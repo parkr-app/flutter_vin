@@ -9,6 +9,10 @@ public final class FlutterVinPlugin: NSObject, FlutterPlugin {
 
   public static func register(with registrar: FlutterPluginRegistrar) {
     Vin.framework = "flutter"
+    let database = registrar.lookupKey(forAsset: "db/vin-db.bin", fromPackage: "flutter_vin")
+    if let path = Bundle.main.path(forResource: database, ofType: nil) {
+      Vin.useDatabase(at: URL(fileURLWithPath: path))
+    }
     let channel = FlutterMethodChannel(name: "app.parkr.vin", binaryMessenger: registrar.messenger())
     registrar.addMethodCallDelegate(FlutterVinPlugin(), channel: channel)
     registrar.register(VinCameraViewFactory(messenger: registrar.messenger()), withId: viewType)

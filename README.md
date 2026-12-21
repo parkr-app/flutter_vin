@@ -32,12 +32,29 @@ Camera results carry `box` (where the VIN was, as fractions of the upright frame
 
 iOS needs `NSCameraUsageDescription` in `Info.plist`.
 
+## Offline vehicle database (PRO)
+
+Without it, decoding gives the make, country, model year and plant code. The optional database, about 1.9 MB, adds a `details` object with the model, series, trim, body, engine, fuel, transmission, drive and factory. It is read by the native SDK and never goes online. It covers vehicles sold in the US, of every type; for other vehicles `details` is missing. PRO feature: it needs a license key in release builds.
+
+Turn it on in your app's `pubspec.yaml`:
+
+```yaml
+flutter:
+  assets:
+    - packages/flutter_vin/db/vin-db.bin
+```
+
+```dart
+final info = await Vin.decode('1HGCM82633A004352');
+print(info?.details?.model);
+```
+
 ## Licensing
 
 | | Development builds | Release builds without a key | Release builds with a key |
 | --- | --- | --- | --- |
 | Live scanning, VIN results, offline decoding, default overlay | ✓ | ✓ | ✓ |
-| PRO features: photos, zoom, torch, overlay style, scan area, hiding the overlay or dimming, custom throttle | ✓ | Off | ✓ |
+| PRO features: offline vehicle database, photos, zoom, torch, overlay style, scan area, hiding the overlay or dimming, custom throttle | ✓ | Off | ✓ |
 
 Development builds are debug builds, simulators and emulators, TestFlight and ad-hoc builds. Without a key, release builds fall back quietly and never crash: default settings are used, torch and zoom stay off, the camera shows "VIN: functionality is limited", and `Vin.scanImage` throws `VinException` with `VinErrorCode.licenseRequired`.
 

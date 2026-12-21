@@ -21,3 +21,4 @@ flutter:
   uses-material-design: true
   assets:
     - assets/jincheng-phone.jpg
+    - packages/flutter_vin/db/vin-db.bin

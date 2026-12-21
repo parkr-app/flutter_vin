@@ -61,6 +61,7 @@ class VinInfo {
     required this.checkDigit,
     required this.checksumValid,
     required this.checksumRequired,
+    this.details,
   });
 
   factory VinInfo.fromMap(Map<Object?, Object?> map) => VinInfo(
@@ -79,6 +80,7 @@ class VinInfo {
         checkDigit: map['checkDigit'] as String,
         checksumValid: map['checksumValid'] as bool,
         checksumRequired: map['checksumRequired'] as bool,
+        details: map['details'] == null ? null : VinDetails.fromMap(map['details'] as Map<Object?, Object?>),
       );
 
   final String vin;
@@ -96,6 +98,91 @@ class VinInfo {
   final String checkDigit;
   final bool checksumValid;
   final bool checksumRequired;
+  final VinDetails? details;
+}
+
+class VinDetails {
+  const VinDetails({
+    required this.modelYear,
+    this.model,
+    this.series,
+    this.trim,
+    this.bodyClass,
+    this.doors,
+    this.driveType,
+    this.transmission,
+    this.fuelType,
+    this.secondaryFuelType,
+    this.electrification,
+    this.engineModel,
+    this.engineManufacturer,
+    this.engineConfiguration,
+    this.cylinders,
+    this.displacementLiters,
+    this.horsepower,
+    this.turbo,
+    this.batteryType,
+    this.batteryKwh,
+    this.grossWeight,
+    this.plantCity,
+    this.plantState,
+    this.plantCountry,
+    this.plantCompany,
+  });
+
+  factory VinDetails.fromMap(Map<Object?, Object?> map) => VinDetails(
+        modelYear: map['modelYear'] as int,
+        model: map['model'] as String?,
+        series: map['series'] as String?,
+        trim: map['trim'] as String?,
+        bodyClass: map['bodyClass'] as String?,
+        doors: map['doors'] as int?,
+        driveType: map['driveType'] as String?,
+        transmission: map['transmission'] as String?,
+        fuelType: map['fuelType'] as String?,
+        secondaryFuelType: map['secondaryFuelType'] as String?,
+        electrification: map['electrification'] as String?,
+        engineModel: map['engineModel'] as String?,
+        engineManufacturer: map['engineManufacturer'] as String?,
+        engineConfiguration: map['engineConfiguration'] as String?,
+        cylinders: map['cylinders'] as int?,
+        displacementLiters: (map['displacementLiters'] as num?)?.toDouble(),
+        horsepower: map['horsepower'] as int?,
+        turbo: map['turbo'] as bool?,
+        batteryType: map['batteryType'] as String?,
+        batteryKwh: (map['batteryKwh'] as num?)?.toDouble(),
+        grossWeight: map['grossWeight'] as String?,
+        plantCity: map['plantCity'] as String?,
+        plantState: map['plantState'] as String?,
+        plantCountry: map['plantCountry'] as String?,
+        plantCompany: map['plantCompany'] as String?,
+      );
+
+  final int modelYear;
+  final String? model;
+  final String? series;
+  final String? trim;
+  final String? bodyClass;
+  final int? doors;
+  final String? driveType;
+  final String? transmission;
+  final String? fuelType;
+  final String? secondaryFuelType;
+  final String? electrification;
+  final String? engineModel;
+  final String? engineManufacturer;
+  final String? engineConfiguration;
+  final int? cylinders;
+  final double? displacementLiters;
+  final int? horsepower;
+  final bool? turbo;
+  final String? batteryType;
+  final double? batteryKwh;
+  final String? grossWeight;
+  final String? plantCity;
+  final String? plantState;
+  final String? plantCountry;
+  final String? plantCompany;
 }
 
 class VinResult {
