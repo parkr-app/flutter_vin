@@ -56,7 +56,7 @@ print(info?.details?.model);
 | Live scanning, VIN results, offline decoding, default overlay | ✓ | ✓ | ✓ |
 | PRO features: offline vehicle database, photos, zoom, torch, overlay style, scan area, hiding the overlay or dimming, custom throttle | ✓ | Off | ✓ |
 
-Development builds are debug builds, simulators and emulators, TestFlight and ad-hoc builds. Without a key, release builds fall back quietly and never crash: default settings are used, torch and zoom stay off, the camera shows "VIN: functionality is limited", and `Vin.scanImage` throws `VinException` with `VinErrorCode.licenseRequired`.
+Development builds are debug, iOS simulator, TestFlight and ad-hoc builds. On Android only debuggable builds count, so a release build needs a key on an emulator too. Without a key, release builds fall back quietly and never crash: default settings are used, torch and zoom stay off, the camera shows "VIN: functionality is limited", and `Vin.scanImage` throws `VinException` with `VinErrorCode.licenseRequired`.
 
 Get a key at [vin.parkr.app](https://vin.parkr.app). A key is bound to your app ids and works on every platform and framework. Add it as `VinLicenseKey` (String) in `ios/Runner/Info.plist`, and in `android/app/src/main/AndroidManifest.xml` inside `<application>`:
 
