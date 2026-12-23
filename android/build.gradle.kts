@@ -48,6 +48,9 @@ android {
 
     defaultConfig {
         minSdk = 24
+        if (coreDir != null) {
+            consumerProguardFiles(File(coreDir, "consumer-rules.pro"))
+        }
     }
 }
 
