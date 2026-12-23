@@ -20,7 +20,7 @@ final info = await Vin.decode('WVWZZZ1KZ8W123456');
 
 | API | What |
 | --- | --- |
-| `VinCameraView` | Camera preview. `onVin` fires once per VIN when it is confirmed. `isActive`, `torch`, `zoom`, `throttle` (minimum milliseconds between scanned frames, 100 by default), `showOverlay`, `overlayStyle` (`VinOverlayStyle`: box and label colours, widths, font size), `region` (scan only inside a `BoundingBox`, fractions of the view) and `showRegion` (dim outside it), `showFps`, `mockImage` (a file path to scan instead of the camera, for simulators), `scansBarcodes`, `scansText`, `onError` |
+| `VinCameraView` | Camera preview. `onVin` fires once per VIN when it is confirmed. `isActive`, `torch`, `zoom`, `throttle` (minimum milliseconds between scanned frames, 0 by default: as fast as the device allows), `showOverlay`, `overlayStyle` (`VinOverlayStyle`: box and label colours, widths, font size), `region` (scan only inside a `BoundingBox`, fractions of the view) and `showRegion` (dim outside it), `showFps`, `mockImage` (a file path to scan instead of the camera, for simulators), `scansBarcodes`, `scansText`, `onError` |
 | `Vin.scanImage(path)` | VINs in a photo (PRO) |
 | `Vin.decode(vin)` | Offline decoding: region, country, make, manufacturer, vehicle type, model years, plant, serial, check digit |
 | `Vin.isValid(vin)` | 17 valid characters, with a valid check digit where one is required |

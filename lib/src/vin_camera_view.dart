@@ -14,7 +14,7 @@ class VinCameraView extends StatefulWidget {
     this.isActive = true,
     this.torch = false,
     this.zoom = 1,
-    this.throttle = 100,
+    this.throttle = 0,
     this.showOverlay = true,
     this.overlayStyle,
     this.region,
