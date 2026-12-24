@@ -1,6 +1,6 @@
 Pod::Spec.new do |s|
   s.name             = "flutter_vin"
-  s.version          = "0.1.0"
+  s.version          = "0.1.1"
   s.summary          = "On-device VIN scanner and decoder for Flutter."
   s.homepage         = "https://vin.parkr.app"
   s.license          = { :type => "MIT", :file => "../LICENSE" }

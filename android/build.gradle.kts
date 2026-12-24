@@ -1,5 +1,5 @@
 group = "app.parkr.vin.flutter"
-version = "0.1.0"
+version = "0.1.1"
 
 buildscript {
     val kotlinVersion = "2.4.0"
@@ -72,6 +72,6 @@ dependencies {
         implementation("com.google.mlkit:text-recognition:16.0.1")
         implementation("com.google.mlkit:barcode-scanning:17.3.0")
     } else {
-        implementation("app.parkr:vin:0.1.0")
+        implementation("app.parkr:vin:0.1.1")
     }
 }
