@@ -3,6 +3,9 @@ description: On-device VIN scanner and decoder for Flutter on iOS and Android. R
 version: 0.1.1
 homepage: https://vin.parkr.app
 repository: https://github.com/parkr-app/flutter_vin
+issue_tracker: https://github.com/parkr-app/flutter_vin/issues
+documentation: https://github.com/parkr-app/flutter_vin#readme
+topics: [vin, barcode, ocr, camera, scanner]
 
 environment:
   sdk: ^3.5.0
